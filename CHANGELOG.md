@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.2] - 2026-12-06
+
+Sicherheits- und Wartungsupdate, an der App selbst ändert sich nichts.
+
+- Server: nginx von 1.27 (ausgelaufener Zweig, keine Sicherheitsupdates mehr) auf 1.30 (stable) aktualisiert; Build-Image `node:22-alpine` auf den aktuellen Stand gebracht. Beide weiterhin per Digest gepinnt.
+- Abhängigkeiten im Rahmen der bestehenden Versionen aktualisiert (u. a. Vite 8.4.1, Vitest 4.1.12, React 19.3.1, lucide-react 1.87). Damit sind die von `npm audit` gemeldeten Lücken in Vite, cross-spawn, fast-uri, terser und serialize-javascript behoben. Alle betrafen nur Entwicklung und Build, nicht die ausgelieferte App.
+- Bekannt und offen: `npm audit` meldet weiterhin glob/minimatch über `vite-plugin-pwa → workbox-build` (workbox-build 7.4.1 setzt glob 11 voraus). Das betrifft nur den Build mit festen, eigenen Mustern; `npm audit fix --force` würde vite-plugin-pwa herabstufen und wird deshalb nicht verwendet.
+
 ## [0.2.1] - 2026-10-31
 
 - „Fertig“ bzw. „Weiter zu …“ ist ausgegraut („Erst Karten oder Zahl wählen“), bis eine Karte, eine Zahl oder „Verzockt“ eingegeben ist. So entsteht kein versehentlicher Eintrag mit 0 Punkten. Die Karte 0 und eine eingetippte 0 zählen als Eingabe.
